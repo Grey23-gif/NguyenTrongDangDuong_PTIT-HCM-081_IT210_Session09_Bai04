@@ -1,0 +1,13 @@
+Để mang dữ liệu xuyên suốt 3 trang HTML mà không cần lưu vào Database ngay lập tức, chúng ta có hai hướng tiếp cận chính:
+
+Giải pháp 1: Sử dụng thẻ <input type="hidden"> (Client-side State)
+
+Cơ chế: Dữ liệu từ Bước 1 được gửi lên Server, Server nhận rồi trả về Bước 2 kèm theo các trường ẩn hidden. Khi ở Bước 2, Form sẽ chứa cả dữ liệu của Bước 1 (ẩn) và Bước 2 (hiện). Đến Bước 3, toàn bộ dữ liệu được gom lại và gửi đi.
+
+Ưu điểm: Server không phải lưu trữ gì giữa các bước, hoàn toàn không sợ tràn RAM.
+
+Giải pháp 2: Sử dụng @SessionAttributes (Server-side State)
+
+Cơ chế: Spring Boot sẽ giữ đối tượng DTO (Data Transfer Object) trong HTTP Session. Mỗi khi người dùng chuyển bước, Spring tự động cập nhật dữ liệu vào đối tượng này và giữ nó tồn tại trên Server cho đến khi tiến trình kết thúc hoặc bị hủy.
+
+Ưu điểm: Code sạch sẽ, dữ liệu không bị lộ ra ngoài giao diện HTML nhiều lần.

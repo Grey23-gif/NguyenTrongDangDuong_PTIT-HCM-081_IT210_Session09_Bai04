@@ -1,0 +1,1 @@
+Chọn Giải pháp 2 (@SessionAttributes) vì tính bảo mật cao và dễ bảo trì với form lớn (50 trường). Để giải quyết rủi ro phình bộ nhớ, chúng ta sẽ thực hiện dọn dẹp Session ngay khi hoàn tất.
